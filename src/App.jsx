@@ -78,6 +78,7 @@ function Settings({
   initialBrakingForce,
   initialMass,
   initialUseBrakingForce,
+  initialDebugMode,
   onSaveAndBack,
   onOpenUnits,
   units,
@@ -93,6 +94,7 @@ function Settings({
   const [localUseBrakingForce, setLocalUseBrakingForce] = useState(
     initialUseBrakingForce,
   );
+  const [localDebugMode, setLocalDebugMode] = useState(initialDebugMode);
 
   // Stan przechowujący informację, który modal ma być otwarty
   const [activeModal, setActiveModal] = useState(null);
@@ -104,6 +106,7 @@ function Settings({
       localBrakingForce,
       localMass,
       localUseBrakingForce,
+      localDebugMode,
     );
   };
 
@@ -114,13 +117,13 @@ function Settings({
       localBrakingForce,
       localMass,
       localUseBrakingForce,
+      localDebugMode,
     );
   };
 
   return (
     <section className="settings">
       <h2>{t.appSettings}</h2>
-      {/* <h2>{t.test}</h2> */}
 
       <p>
         <label htmlFor="deceleration">
@@ -230,6 +233,16 @@ function Settings({
       </p>
 
       <p>
+        <input
+          type="checkbox"
+          id="debugMode"
+          checked={localDebugMode}
+          onChange={(e) => setLocalDebugMode(e.target.checked)}
+        />
+        <label htmlFor="debugMode">{t.debugMode}</label>
+      </p>
+
+      <p>
         <button onClick={handleOpenUnits}>{t.unitsTitle}</button>
       </p>
 
@@ -310,9 +323,10 @@ function App() {
   const [isFocusedSpeed, setIsFocusedSpeed] = useState(false);
   const [isFocusedIncline, setIsFocusedIncline] = useState(false);
   const [useBrakingForce, setUseBrakingForce] = useState(false);
+  const [debugMode, setDebugMode] = useState(true);
   const [units, setUnits] = useState(DEFAULT_UNITS);
 
-  const { speedGPS, status } = useSpeedTracker();
+  const { speedGPS } = useSpeedTracker();
 
   useEffect(() => {
     async function fetchSettings() {
@@ -334,6 +348,9 @@ function App() {
         if (savedSettings.useBrakingForce !== undefined) {
           setUseBrakingForce(savedSettings.useBrakingForce);
         }
+        if (savedSettings.debugMode !== undefined) {
+          setDebugMode(savedSettings.debugMode);
+        }
         if (savedSettings.units) {
           setUnits({ ...DEFAULT_UNITS, ...savedSettings.units });
         }
@@ -353,30 +370,6 @@ function App() {
       ? speedGPS
       : speed
     : speed;
-
-  useEffect(() => {
-    handleMeasure();
-  }, [
-    speed,
-    speedGPS,
-    speedFromGPS,
-    incline,
-    deceleration,
-    reactionTime,
-    condition,
-    brakingForce,
-    mass,
-    useBrakingForce,
-    units.stoppingDistance,
-  ]);
-
-  useEffect(() => {
-    if (speedFromGPS && page === 1) {
-      if (typeof speedGPS === "number") {
-        setSpeed(speedGPS);
-      }
-    }
-  }, [speedGPS, speedFromGPS, page]);
 
   const handleMeasure = () => {
     const currentSpeed = speedFromGPS
@@ -412,6 +405,10 @@ function App() {
     deceleration,
     reactionTime,
     condition,
+    brakingForce,
+    mass,
+    useBrakingForce,
+    units.stoppingDistance,
   ]);
 
   useEffect(() => {
@@ -474,25 +471,27 @@ function App() {
               <h1>
                 <strong>{message || "Click the button"}</strong>
               </h1>
-              <SpeedTracker speedUnit={units.speed} />
+              <SpeedTracker speedUnit={units.speed} showStatus={debugMode} />
             </section>
 
             <section className="input-options">
               <div className="gps-controls">
-                <button
-                  type="button"
-                  className="gps-toggle"
-                  aria-pressed={speedFromGPS}
-                  onClick={() => {
-                    const nextGPS = !speedFromGPS;
-                    setSpeedFromGPS(nextGPS);
-                    if (nextGPS && typeof speedGPS === "number") {
-                      setSpeed(speedGPS);
-                    }
-                  }}
-                >
-                  {speedFromGPS ? "GPS ✓" : "GPS ✗"}
-                </button>
+                {debugMode && (
+                  <button
+                    type="button"
+                    className="gps-toggle"
+                    aria-pressed={speedFromGPS}
+                    onClick={() => {
+                      const nextGPS = !speedFromGPS;
+                      setSpeedFromGPS(nextGPS);
+                      if (nextGPS && typeof speedGPS === "number") {
+                        setSpeed(speedGPS);
+                      }
+                    }}
+                  >
+                    {speedFromGPS ? "GPS ✓" : "GPS ✗"}
+                  </button>
+                )}
                 <span
                   className="info-icon"
                   onClick={() => setActiveModal("incline")}
@@ -501,58 +500,70 @@ function App() {
                 </span>
               </div>
 
-              <section className="incline">
-                <span>
-                  {t.speed}: [{units.speed}]
-                </span>
-                <input
-                  type="range"
-                  min="0"
-                  max={formatUnitValue(convertSpeed(160, "km/h", units.speed))}
-                  step="any"
-                  value={formatUnitValue(
-                    convertSpeed(
-                      speedFromGPS ? activeSpeed : speed,
-                      "km/h",
-                      units.speed,
-                    ),
-                  )}
-                  onChange={(e) => {
-                    setSpeed(
-                      convertSpeed(Number(e.target.value), units.speed, "km/h"),
-                    );
-                    setSpeedFromGPS(false);
-                  }}
-                />
-                <input
-                  type={isFocusedSpeed ? "number" : "text"}
-                  value={
-                    isFocusedSpeed
-                      ? formatUnitValue(
-                          convertSpeed(
-                            speedFromGPS ? activeSpeed : speed,
-                            "km/h",
-                            units.speed,
-                          ),
-                        )
-                      : `${formatUnitValue(
-                          convertSpeed(
-                            speedFromGPS ? activeSpeed : speed,
-                            "km/h",
-                            units.speed,
-                          ),
-                        )} ${units.speed}`
-                  }
-                  onFocus={() => setIsFocusedSpeed(true)}
-                  onBlur={() => setIsFocusedSpeed(false)}
-                  onChange={(e) => {
-                    setSpeed(
-                      convertSpeed(Number(e.target.value), units.speed, "km/h"),
-                    );
-                    setSpeedFromGPS(false);
-                  }}
-                />
-              </section>
+              {debugMode && (
+                <section className="incline">
+                  <span>
+                    {t.speed}: [{units.speed}]
+                  </span>
+                  <input
+                    type="range"
+                    min="0"
+                    max={formatUnitValue(
+                      convertSpeed(160, "km/h", units.speed),
+                    )}
+                    step="any"
+                    value={formatUnitValue(
+                      convertSpeed(
+                        speedFromGPS ? activeSpeed : speed,
+                        "km/h",
+                        units.speed,
+                      ),
+                    )}
+                    onChange={(e) => {
+                      setSpeed(
+                        convertSpeed(
+                          Number(e.target.value),
+                          units.speed,
+                          "km/h",
+                        ),
+                      );
+                      setSpeedFromGPS(false);
+                    }}
+                  />
+                  <input
+                    type={isFocusedSpeed ? "number" : "text"}
+                    value={
+                      isFocusedSpeed
+                        ? formatUnitValue(
+                            convertSpeed(
+                              speedFromGPS ? activeSpeed : speed,
+                              "km/h",
+                              units.speed,
+                            ),
+                          )
+                        : `${formatUnitValue(
+                            convertSpeed(
+                              speedFromGPS ? activeSpeed : speed,
+                              "km/h",
+                              units.speed,
+                            ),
+                          )} ${units.speed}`
+                    }
+                    onFocus={() => setIsFocusedSpeed(true)}
+                    onBlur={() => setIsFocusedSpeed(false)}
+                    onChange={(e) => {
+                      setSpeed(
+                        convertSpeed(
+                          Number(e.target.value),
+                          units.speed,
+                          "km/h",
+                        ),
+                      );
+                      setSpeedFromGPS(false);
+                    }}
+                  />
+                </section>
+              )}
 
               <section className="incline">
                 <span>
@@ -708,18 +719,21 @@ function App() {
             initialBrakingForce={brakingForce}
             initialMass={mass}
             initialUseBrakingForce={useBrakingForce}
+            initialDebugMode={debugMode}
             onOpenUnits={(
               newDeceleration,
               newReactionTime,
               newBrakingForce,
               newMass,
               newUseBrakingForce,
+              newDebugMode,
             ) => {
               setDeceleration(newDeceleration);
               setReactionTime(newReactionTime);
               setBrakingForce(newBrakingForce);
               setMass(newMass);
               setUseBrakingForce(newUseBrakingForce);
+              setDebugMode(newDebugMode);
               setPage(3);
             }}
             onSaveAndBack={(...args) => {
@@ -729,6 +743,7 @@ function App() {
                 newBrakingForce,
                 newMass,
                 newUseBrakingForce,
+                newDebugMode,
               ] = args;
 
               setDeceleration(newDeceleration);
@@ -736,6 +751,7 @@ function App() {
               setBrakingForce(newBrakingForce);
               setMass(newMass);
               setUseBrakingForce(newUseBrakingForce);
+              setDebugMode(newDebugMode);
 
               SaveSettingsToFile({
                 deceleration: newDeceleration,
@@ -743,6 +759,7 @@ function App() {
                 brakingForce: newBrakingForce,
                 mass: newMass,
                 useBrakingForce: newUseBrakingForce,
+                debugMode: newDebugMode,
                 units,
               });
 
@@ -762,6 +779,7 @@ function App() {
                 brakingForce,
                 mass,
                 useBrakingForce,
+                debugMode,
                 units: newUnits,
               });
               setPage(2);

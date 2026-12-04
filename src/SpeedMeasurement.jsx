@@ -64,11 +64,11 @@ export function SpeedKm_h() {
   return speed.toFixed(1);
 }
 
-export function SpeedTracker({ speedUnit = "km/h" }) {
+export function SpeedTracker({ speedUnit = "km/h", showStatus = true }) {
   const { speed, status } = useSpeedTracker();
   return (
     <section>
-      <p>GPS Status: {status}</p>
+      {showStatus && <p>GPS Status: {status}</p>}
       <h2>
         {convertSpeed(speed, "km/h", speedUnit).toFixed(1)} {speedUnit}
       </h2>
