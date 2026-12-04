@@ -6,6 +6,7 @@ export const translations = {
     speed: "Speed",
     incline: "Incline: ",
     appSettings: "App settings",
+    debugMode: "Debugging mode",
     deceleration: "Deceleration",
     reactionTime: "Reaction time",
     altCalcMethod:
@@ -174,6 +175,7 @@ export const translations = {
     speed: "Prędkość",
     incline: "Nachylenie: ",
     appSettings: "Ustawienia aplikacji",
+    debugMode: "Tryb debugowania",
     deceleration: "Opóźnienie",
     reactionTime: "Czas reakcji",
     altCalcMethod: "Oblicz opóźnienie na podstawie siły hamowania i RMC",
