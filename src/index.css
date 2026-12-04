@@ -201,8 +201,9 @@ body {
 
 h1 {
   margin: 0 0 4px;
-  font-size: clamp(1.7rem, 7vw, 2.2rem);
+  font-size: clamp(3.7rem, 12vw, 5.2rem);
 }
+
 
 p {
   font-size: 1.1rem;
