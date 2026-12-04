@@ -500,3 +500,7 @@ button {
 .modal-condition-icon {
   height: 20px;
 }
+
+button{
+  zoom: 1.25;
+}
