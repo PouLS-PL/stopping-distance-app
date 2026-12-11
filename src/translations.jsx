@@ -14,6 +14,8 @@ export const translations = {
     brakingForce: "Braking force",
     mass: "Total vehicle mass",
     back: "Back",
+    lightMode: "Light mode",
+    darkMode: "Dark mode",
     unitNames: {
       speed: {
         "km/h": "kilometres per hour (km/h)",
@@ -182,6 +184,8 @@ export const translations = {
     brakingForce: "Siła hamowania",
     mass: "Rzeczywista masa całkowita",
     back: "Powrót",
+    lightMode: "Tryb jasny",
+    darkMode: "Tryb ciemny",
     unitNames: {
       speed: {
         "km/h": "kilometry na godzinę (km/h)",
