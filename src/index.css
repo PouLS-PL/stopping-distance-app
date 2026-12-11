@@ -204,7 +204,6 @@ h1 {
   font-size: clamp(3.7rem, 12vw, 5.2rem);
 }
 
-
 p {
   font-size: 1.1rem;
   color: var(--app-muted);
@@ -434,7 +433,6 @@ strong {
   align-items: center;
   justify-content: center;
   gap: 4px;
-
 }
 
 .road-signs img {
@@ -442,7 +440,6 @@ strong {
   max-width: 72px;
   max-height: 72px;
   object-fit: contain;
-  width: 5vw;
 }
 
 .Conditions {
@@ -501,6 +498,6 @@ button {
   height: 20px;
 }
 
-button{
+button {
   zoom: 1.25;
 }
