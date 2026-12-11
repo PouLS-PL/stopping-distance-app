@@ -1,0 +1,22 @@
+.settings {
+  width: 100%;
+  padding: 12px 12px max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--app-separator);
+  background: var(--app-surface);
+  color: var(--app-text);
+}
+
+.info-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background-color: #ccc;
+  color: #333;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}

@@ -1,0 +1,13 @@
+.distance-data {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 12px 12px 10px;
+  border-bottom: 1px solid var(--app-separator);
+  background-color: var(--app-surface);
+}
+
+.distance-data p {
+  margin: 6px 0;
+}

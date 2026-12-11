@@ -1,0 +1,54 @@
+.Conditions {
+  margin-top: 2px;
+}
+
+.conditions-tooltip-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 4px;
+}
+
+.conditions-info-icon {
+  flex-shrink: 0;
+  margin-left: 0;
+}
+
+.conditions-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.condition-button {
+  flex: 1 1 0;
+  min-width: 0;
+  height: clamp(56px, 18vw, 72px);
+  margin: 0;
+  padding: 6px;
+  text-align: center;
+  width: 5em;
+}
+
+.condition-button.active,
+.InclineButton_active {
+  background-color: #4f46e5;
+  color: #ffffff;
+}
+
+.condition-button + .condition-button {
+  border-left: none;
+}
+
+.condition-icon {
+  max-width: 100%;
+  height: 50%;
+}
+
+.condition-icon-sand {
+  height: 30%;
+}
+
+.modal-condition-icon {
+  height: 20px;
+}

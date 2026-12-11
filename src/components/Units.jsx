@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { DEFAULT_UNITS } from "./unitSettings";
+import { DEFAULT_UNITS } from "../unitSettings";
+import "./Units.css";
 
 const UNIT_OPTIONS = {
   speed: ["km/h", "mi/h", "m/s"],

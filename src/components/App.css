@@ -1,0 +1,88 @@
+.app-shell {
+  --app-bg: #f8fafc;
+  --app-surface: #ffffff;
+  --app-options-bg: #f1f5f9;
+  --app-text: #1f2937;
+  --app-muted: #4b5563;
+  --app-border: #9ca3af;
+  --app-separator: rgb(31 41 55 / 12%);
+  --app-control-bg: #ffffff;
+  --app-control-text: #111827;
+  --app-accent: #4f46e5;
+  --app-header-button-bg: #9ca3af;
+  --app-header-button-border: #76777c;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  color: var(--app-text);
+  background-color: var(--app-bg);
+  color-scheme: light;
+  accent-color: var(--app-accent);
+}
+
+.app-shell[data-theme="dark"] {
+  --app-bg: #15171c;
+  --app-surface: #20242b;
+  --app-options-bg: #1b1e25;
+  --app-text: #f3f4f6;
+  --app-muted: #c1c8d2;
+  --app-border: #687386;
+  --app-separator: rgb(255 255 255 / 12%);
+  --app-control-bg: #2b3038;
+  --app-control-text: #f9fafb;
+  --app-accent: #a5b4fc;
+  --app-header-button-bg: #374151;
+  --app-header-button-border: #6b7280;
+  color-scheme: dark;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+}
+
+.app-footer {
+  width: 100%;
+}
+
+.input-options {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 10px max(12px, env(safe-area-inset-bottom));
+  background-color: var(--app-options-bg);
+}
+
+.app-shell button,
+.app-shell input:not([type="range"]):not([type="checkbox"]),
+.app-shell select {
+  color: var(--app-control-text);
+  background-color: var(--app-control-bg);
+}
+
+.app-shell button {
+  border-color: var(--app-border) !important;
+}
+
+.app-shell .header-icon-button {
+  border: 1px solid var(--app-header-button-border) !important;
+  background-color: var(--app-header-button-bg);
+}
+
+.app-shell .theme-toggle {
+  color: var(--app-text);
+  background-color: transparent;
+}
+
+.app-shell .theme-toggle-track {
+  background-color: var(--app-border);
+}
+
+.app-shell .theme-toggle[aria-checked="true"] .theme-toggle-track {
+  background-color: var(--app-accent);
+}

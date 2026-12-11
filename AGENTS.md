@@ -21,15 +21,26 @@ The main application is a client-side React app in `src/`, with a Vitest unit-te
 ├── src/
 │   ├── main.jsx               # React DOM entry point
 │   ├── App.jsx                # Main application state and page composition
-│   ├── Settings.jsx           # Standalone settings component
 │   ├── SettingsStorage.jsx    # Native/Capacitor settings persistence
-│   ├── SpeedMeasurement.jsx   # GPS speed tracking and display
-│   ├── Units.jsx              # Unit selection screen
 │   ├── unitSettings.js        # Default display units
 │   ├── unitConversion.js      # Unit conversion helpers
 │   ├── stoppingDistance.js    # Stopping-distance calculation logic
 │   ├── translations.jsx       # English and Polish strings
-│   └── index.css              # Application styles
+│   ├── index.css              # Global application styles
+│   └── components/
+│       ├── App.css            # Main application shell styles
+│       ├── Conditions.jsx/css # Road and weather condition controls
+│       ├── DistanceData.jsx/css # Stopping-distance result display
+│       ├── Header.jsx/css    # Language, theme, and settings header
+│       ├── InclineControl.jsx/css # Incline slider and input
+│       ├── InclinePresets.jsx/css # Incline road signs and preset buttons
+│       ├── InputControls.css  # Shared speed and incline control styles
+│       ├── Modal.jsx/css     # Informational modal dialog
+│       ├── Settings.jsx/css  # Application settings screen
+│       ├── SpeedControl.jsx/css # Speed/GPS controls
+│       ├── SpeedMeasurement.jsx/css # Capacitor GPS tracking and display
+│       ├── Units.jsx/css     # Unit selection screen
+│       └── useLocalStorage.js # Local-storage React hook
 ├── tests/
 │   └── testsUnitConversion.js # Vitest unit-conversion tests
 ├── docs/
@@ -40,6 +51,25 @@ The main application is a client-side React app in `src/`, with a Vitest unit-te
 ```
 
 Generated directories such as `node_modules/`, `dist/`, and Android build output should not normally be edited. ESLint ignores `dist/` and `android/` as configured in `eslint.config.js`.
+
+## Components
+
+All reusable UI components and their component-specific styles live in `src/components/`.
+
+- `App.jsx` owns the application state, native appearance setup, settings loading/saving, stopping-distance calculation, page routing, and top-level composition.
+- `Header` renders the language switch, theme switch, and settings button.
+- `DistanceData` renders the calculated stopping-distance result and the GPS speed tracker.
+- `SpeedControl` renders the GPS toggle, incline tooltip entry point, and optional speed slider/input.
+- `InclineControl` renders the incline slider and numeric/text input.
+- `InclinePresets` renders the road signs and incline preset buttons.
+- `Conditions` renders the dry, sand, wet, snow, and ice condition buttons and condition tooltip.
+- `Modal` renders the shared backdrop and closeable information dialog.
+- `Settings` renders the deceleration, reaction time, braking-force, mass, and debug settings plus settings modals.
+- `Units` renders unit selection controls and returns the selected units.
+- `SpeedMeasurement` provides the GPS tracking hook and speed display component.
+- `useLocalStorage` provides the local-storage state hook used by the app shell.
+
+Keep component behavior unchanged when editing. Component JSX and CSS should remain together in `src/components/`; `src/index.css` is reserved for document/root-level global styles.
 
 ## README commands
 

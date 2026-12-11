@@ -1,0 +1,121 @@
+.gps-toggle {
+  align-self: center;
+  min-height: 40px;
+  margin: 0 0 2px;
+  padding: 6px 12px;
+}
+
+.gps-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.gps-controls .info-icon {
+  flex-shrink: 0;
+  margin-left: 0;
+}
+
+.incline,
+.speed {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(72px, 2fr) 80px auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+}
+
+.incline {
+  grid-template-columns: minmax(0, 1.5fr) minmax(72px, 2fr) 80px auto;
+}
+
+.incline > span:first-child {
+  font-size: clamp(0.55rem, 3vw, 0.9rem);
+  white-space: nowrap;
+}
+
+:is(.incline, .speed) input:is([type="text"], [type="number"]) {
+  box-sizing: border-box;
+  width: 80px;
+  min-width: 0;
+  min-height: 38px;
+  padding: 6px;
+}
+
+.incline-presets {
+  display: grid;
+  grid-template-columns: minmax(44px, 0.6fr) minmax(0, 4.5fr);
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.inclineQuickButtons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(48px, auto));
+  gap: 8px;
+  width: 100%;
+}
+
+.inclineQuickButtons button {
+  min-width: 0;
+  min-height: 52px;
+  padding: 8px 4px;
+  border-radius: 10px;
+  font-size: clamp(0.85rem, 4vw, 1.1rem);
+  text-align: center;
+}
+
+.inclineQuickButtons button[data-incline="-15"] {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.inclineQuickButtons button[data-incline="-10"] {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.inclineQuickButtons button[data-incline="-7"] {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.inclineQuickButtons button[data-incline="0"] {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+.inclineQuickButtons button[data-incline="6"] {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.inclineQuickButtons button[data-incline="8"] {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.inclineQuickButtons button[data-incline="15"] {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.road-signs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.road-signs img {
+  width: 100%;
+  max-width: 72px;
+  max-height: 72px;
+  object-fit: contain;
+}
