@@ -450,7 +450,7 @@ function App() {
             <span className="theme-toggle-thumb" />
           </span>
           <span className="theme-toggle-label">
-            {isDarkMode ? "DARK MODE" : "LIGHT MODE"}
+            {isDarkMode ? t.darkMode : t.lightMode}
           </span>
         </button>
 
