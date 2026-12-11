@@ -431,7 +431,7 @@ function App() {
           }
         >
           <img
-            src={lang === "pl" ? "/flag_pl.svg" : "/flag_gb.svg"}
+            src={lang === "pl" ? "/flag_gb.svg" : "/flag_pl.svg"}
             alt={lang === "pl" ? "Polski" : "English"}
           />
         </button>
